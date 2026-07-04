@@ -14,10 +14,11 @@ if (!MONGODB_URI) {
 }
 
 const app = express();
+const CORS_ORIGIN = process.env.FRONTEND_ORIGIN || "*";
 app.use(cors({
-  origin: process.env.FRONTEND_ORIGIN || true,
+  origin: CORS_ORIGIN,
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type"],
+  allowedHeaders: ["Content-Type", "Authorization"],
 }));
 app.options("*", cors());
 app.use(express.json());
